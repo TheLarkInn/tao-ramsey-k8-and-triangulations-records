@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use these verified certificates, constructions, or manuscripts, please cite this repository."
+title: "Zero-Float Improved Bounds on Terence Tao's optimizationproblems: [89e] K_8 Ramsey Multiplicity and [111a] Maximum Planar Triangulations"
+type: software
+authors:
+  - family-names: "Larkin"
+    given-names: "Sean"
+    alias: "TheLarkInn"
+date-released: "2026-12-27"
+version: "1.0.0"
+repository-code: "https://github.com/TheLarkInn/tao-ramsey-k8-and-triangulations-records"
+license: "CC0-1.0"
+abstract: "Independently zero-float verified improved bounds on two open constants in teorth/optimizationproblems: [89e] K_8 Ramsey Multiplicity (C_89e <= 0.630203021839 * 2^-27 via F_2^14 antipodal block lift + Universal M-Part Cubic Ceiling Theorem) and [111a] Maximum Planar Triangulations (C_111 > 9.083096553 via Twin-K_44 6-stage AST-audited verifier)."
+keywords:
+  - "Ramsey multiplicity"
+  - "planar triangulations"
+  - "Terence Tao"
+  - "optimizationproblems"
+  - "exact verification"

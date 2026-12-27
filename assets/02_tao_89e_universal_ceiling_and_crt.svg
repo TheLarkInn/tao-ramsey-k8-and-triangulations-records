@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 490" width="1080" height="490">
+
+  <defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="ah-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="ah-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="ah-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#BE123C"/>
+    </marker>
+    <linearGradient id="fiberGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DBEAFE" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#EEF2FF" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="quadGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E0E7FF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#C7D2FE" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="4" y="4" width="1072" height="482" rx="14" fill="#FAFBFD" stroke="#D8E0EA" stroke-width="1.5"/>
+  <text x="28" y="38" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="19.5" font-weight="700" fill="#0F172A">Universal M-Part Cubic Ceiling Proof &amp; 8-Prime 488-Bit Zero-Float CRT Engine</text>
+  <text x="28" y="58" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569">Left: Plotted ceiling tightness across M = 2..17 (even M achieve 100%; odd M strictly below) · Right: 8×61-bit exact integer CRT</text>
+  <line x1="28" y1="70" x2="1052" y2="70" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <rect x="28" y="84" width="516" height="384" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="44" y="96" width="250" height="19" rx="9.5" fill="#4338CA"/>
+  <text x="169.0" y="109" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" letter-spacing="0.4">UNIVERSAL M-PART CEILING PLOT</text>
+  <line x1="76" y1="370" x2="496" y2="370" stroke="#64748B" stroke-width="1.3"/>
+  <line x1="76" y1="370" x2="76" y2="150" stroke="#64748B" stroke-width="1.3"/>
+  <line x1="76" y1="160" x2="496" y2="160" stroke="#047857" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="496" y="152" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#047857">100% Universal Ceiling: (1−p₀)(1−p₁)²</text>
+  <text x="68" y="164" text-anchor="end" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">100%</text>
+  <text x="68" y="269.0" text-anchor="end" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">50%</text>
+  <text x="286.0" y="404" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Blowup Part Count M (Z_M &amp; F_2^k tested)</text>
+  <line x1="94.0" y1="370" x2="94.0" y2="160.0" stroke="#047857" stroke-width="2" stroke-opacity="0.35"/>
+  <circle cx="94.0" cy="160.0" r="7.5" fill="#047857" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="94.0" y="386" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">2</text>
+  <line x1="119.6" y1="370" x2="119.6" y2="214.6" stroke="#64748B" stroke-width="2" stroke-opacity="0.35"/>
+  <circle cx="119.6" cy="214.6" r="5" fill="#64748B" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="119.6" y="386" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">3</text>
+  <line x1="145.2" y1="370" x2="145.2" y2="160.0" stroke="#2563EB" stroke-width="2" stroke-opacity="0.35"/>
+  <circle cx="145.2" cy="160.0" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="145.2" y="386" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">4</text>
+  <line x1="170.8" y1="370" x2="170.8" y2="198.9" stroke="#64748B" stroke-width="2" stroke-opacity="0.35"/>
+  <circle cx="170.8" cy="198.9" r="5" fill="#64748B" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="170.8" y="386" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">5</text>
+  <line x1="196.4" y1="370" x2="196.4" y2="160.0" stroke="#2563EB" stroke-width="2" stroke-opacity="0.35"/>
+  <circle cx="196.4" cy="160.0" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="196.4" y="386" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">6</text>
+  <line x1="222.0" y1="370" x2="222.0" y2="189.0" stroke="#64748B" stroke-width="2" stroke-opacity="0.35"/>
+  <circle cx="222.0" cy="189.0" r="5" fill="#64748B" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="222.0" y="386" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">7</text>
+  <line x1="247.6" y1="370" x2="247.6" y2="160.0" stroke="#2563EB" stroke-width="2" stroke-opacity="0.35"/>
+  <circle cx="247.6" cy="160.0" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="247.6" y="386" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">8</text>
+  <line x1="273.2" y1="370" x2="273.2" y2="182.3" stroke="#64748B" stroke-width="2" stroke-opacity="0.35"/>
+  <circle cx="273.2" cy="182.3" r="5" fill="#64748B" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="273.2" y="386" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">9</text>
+  <line x1="324.4" y1="370" x2="324.4" y2="177.8" stroke="#64748B" stroke-width="2" stroke-opacity="0.35"/>
+  <circle cx="324.4" cy="177.8" r="5" fill="#64748B" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="324.4" y="386" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">11</text>
+  <line x1="375.6" y1="370" x2="375.6" y2="174.9" stroke="#64748B" stroke-width="2" stroke-opacity="0.35"/>
+  <circle cx="375.6" cy="174.9" r="5" fill="#64748B" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="375.6" y="386" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">13</text>
+  <line x1="452.4" y1="370" x2="452.4" y2="160.0" stroke="#2563EB" stroke-width="2" stroke-opacity="0.35"/>
+  <circle cx="452.4" cy="160.0" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="452.4" y="386" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">16</text>
+  <line x1="478.0" y1="370" x2="478.0" y2="171.3" stroke="#64748B" stroke-width="2" stroke-opacity="0.35"/>
+  <circle cx="478.0" cy="171.3" r="5" fill="#64748B" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="478.0" y="386" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">17</text>
+  <text x="104" y="146" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#047857">M=2 (F₂¹⁴) hits 100%!</text>
+  <text x="50" y="432" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569">• Exact 6×6 Hessian: Stage s=1000 is within 0.77% of continuous optimum.</text>
+  <text x="50" y="450" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569">• All 36,554 non-Cayley 2-part degree blowups strictly worse (+2.46×10⁻⁶).</text>
+
+  <rect x="560" y="84" width="492" height="384" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="576" y="96" width="260" height="19" rx="9.5" fill="#047857"/>
+  <text x="706.0" y="109" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" letter-spacing="0.4">8 × 61-BIT = 488-BIT EXACT CRT</text>
+  <rect x="580" y="137" width="152" height="22" rx="5" fill="#EFF6FF" stroke="#60A5FA"/>
+  <text x="656" y="152" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">mod p_1 (61-bit)</text>
+  <path d="M 732 148 C 788 148, 794 260, 844 260" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="580" y="169" width="152" height="22" rx="5" fill="#EFF6FF" stroke="#60A5FA"/>
+  <text x="656" y="184" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">mod p_2 (61-bit)</text>
+  <path d="M 732 180 C 788 180, 794 260, 844 260" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="580" y="201" width="152" height="22" rx="5" fill="#EFF6FF" stroke="#60A5FA"/>
+  <text x="656" y="216" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">mod p_3 (61-bit)</text>
+  <path d="M 732 212 C 788 212, 794 260, 844 260" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="580" y="233" width="152" height="22" rx="5" fill="#EFF6FF" stroke="#60A5FA"/>
+  <text x="656" y="248" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">mod p_4 (61-bit)</text>
+  <path d="M 732 244 C 788 244, 794 260, 844 260" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="580" y="265" width="152" height="22" rx="5" fill="#EFF6FF" stroke="#60A5FA"/>
+  <text x="656" y="280" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">mod p_5 (61-bit)</text>
+  <path d="M 732 276 C 788 276, 794 260, 844 260" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="580" y="297" width="152" height="22" rx="5" fill="#EFF6FF" stroke="#60A5FA"/>
+  <text x="656" y="312" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">mod p_6 (61-bit)</text>
+  <path d="M 732 308 C 788 308, 794 260, 844 260" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="580" y="329" width="152" height="22" rx="5" fill="#EFF6FF" stroke="#60A5FA"/>
+  <text x="656" y="344" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">mod p_7 (61-bit)</text>
+  <path d="M 732 340 C 788 340, 794 260, 844 260" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="580" y="361" width="152" height="22" rx="5" fill="#EFF6FF" stroke="#60A5FA"/>
+  <text x="656" y="376" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#334155">mod p_8 (61-bit)</text>
+  <path d="M 732 372 C 788 372, 794 260, 844 260" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="846" y="216" width="182" height="88" rx="10" fill="#ECFDF5" stroke="#047857" stroke-width="2.2"/>
+  <text x="937" y="244" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#065F46">Garner CRT</text>
+  <text x="937" y="264" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#0F172A">488-bit Exact N₈ ∈ Z</text>
+  <text x="937" y="284" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569">ZERO IEEE-754 floats!</text>
+  <rect x="580" y="408" width="448" height="46" rx="8" fill="#F0FDF4" stroke="#6EE7B7"/>
+  <text x="804" y="428" text-anchor="middle" font-family="Consolas, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#0F172A">N₈ · 10¹²  ≤  630203021839 · 1000²⁸ · 16384⁸ · 2⁻²⁷</text>
+  <text x="804" y="445" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569">Independently verified by standalone stdlib Python (RC = 0).</text>
+
+</svg>

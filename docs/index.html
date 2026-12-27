@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fewer cliques, more triangulations: exact bounds for two constants in Tao's optimization catalogue</title>
+<meta name="description" content="An interactive paper. A 16,384-vertex graphon lowers the K8 Ramsey multiplicity bound to 0.630203021839 × 2^-27, and Twin-K44 raises the planar triangulation base to 9.083096553. Both are certified in integer arithmetic.">
+<meta name="theme-color" content="#0E131B">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230E131B'/%3E%3Cg fill='none' stroke-width='2' stroke-linecap='round'%3E%3Cpath stroke='%23EE5D5D' d='M11 4h10l7 7v10M4 11v10l7 7M11 4l10 24M28 11L4 21'/%3E%3Cpath stroke='%234EA8DE' d='M11 4L4 11M28 21l-7 7H11M21 4L11 28M4 11l24 10'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
+<link rel="stylesheet" href="./styles.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#results">Skip to the results</a>
+
+<header class="bar">
+  <a class="bar-title" href="#top">Fewer cliques, more triangulations</a>
+  <nav aria-label="Sections">
+    <a href="#act-1">Act I</a>
+    <a href="#act-2">Act II</a>
+    <a href="#audit">Errors</a>
+    <a href="#reproduce">Verify</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-labelledby="title">
+  <canvas id="field" class="hero-field" aria-hidden="true"></canvas>
+  <canvas id="k8" class="hero-k8" tabindex="0" role="group"
+    aria-label="Complete graph on eight vertices with 28 two-colored edges. Arrow keys choose an edge, Enter or Space recolors it."></canvas>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1 id="title">Fewer cliques, more triangulations</h1>
+      <p class="lede">How rarely can eight points of a two-colored graph agree on one color? In how many ways can <i>n</i> points in the plane be triangulated? This paper gives an improved upper bound on constant [89e], the <i>K</i><sub>8</sub> Ramsey multiplicity, and an improved lower bound on constant [111a], the maximum number of planar triangulations. Both are certified in integer arithmetic.</p>
+      <p class="byline">Sean Larkin, December 27, 2026</p>
+      <p class="actions">
+        <a class="button solid" href="./paper.pdf">Read paper (PDF)</a>
+        <a class="button" href="https://github.com/TheLarkInn/tao-ramsey-k8-and-triangulations-records">Zero-float verifiers on GitHub</a>
+      </p>
+    </div>
+    <div class="hero-figure">
+      <div class="hero-slot" id="k8-slot"></div>
+      <div class="hero-caption">
+        <p id="k8-count" aria-live="polite">8 of 56 triangles and 0 of 70 four-cliques are one color.</p>
+        <p class="hint" id="k8-note">Click an edge to recolor it.</p>
+        <p class="tools">
+          <button type="button" id="k8-coins">Flip 28 coins</button>
+          <button type="button" id="k8-reset">Restore the first coloring</button>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap results" id="results" aria-labelledby="results-h">
+  <h2 id="results-h">What is proved</h2>
+  <div class="claims">
+    <div>
+      <p class="claim"><span class="tex" data-tex="C_{89e}\;\le\;0.630203021839\times 2^{-27}">C<sub>89e</sub> ≤ 0.630203021839 × 2<sup>−27</sup></span></p>
+      <p>The least possible density of one-colored <i>K</i><sub>8</sub> subgraphs in a two-colored graph. A single extra bit, added to the 8,192-vertex graphon of <a href="#ref-bus">[Bus2026]</a>, lowers its bound of 0.630204388319 by <span class="tex" data-tex="1.366480\times10^{-6}">1.366480 × 10<sup>−6</sup></span>, in units of <span class="tex" data-tex="2^{-27}">2<sup>−27</sup></span>.</p>
+    </div>
+    <div>
+      <p class="claim"><span class="tex" data-tex="C_{111}\;>\;\tfrac{9{,}083{,}096{,}553}{1{,}000{,}000{,}000}=9.083096553">C<sub>111</sub> &gt; 9,083,096,553 / 1,000,000,000 = 9.083096553</span></p>
+      <p>The exponential growth rate of the largest number of triangulations of <i>n</i> points in the plane. A chain folded 44 times moves it past 9.083095 from <a href="#ref-rw">[RW2023]</a> and 9.0830965 from <a href="#ref-tir">[Tir2026-111a]</a>. The same run certifies eleven digits, 9.08309655349.</p>
+    </div>
+  </div>
+  <p class="measure">Both constants are entries in <a href="https://github.com/teorth/optimizationproblems">Terence Tao's catalogue of optimization problems</a>. The figures below are not illustrations of the certificates. They read the released integers and recompute them as you go.</p>
+</section>
+
+<section class="act" id="act-1" aria-labelledby="act-1-h">
+  <div class="wrap">
+    <h2 class="act-title" id="act-1-h">Act I: a rarer one-colored <span class="nowrap">K<sub>8</sub></span></h2>
+    <div class="measure">
+      <p>Replace the coloring by a symmetric function <span class="tex" data-tex="W:[0,1]^2\to[0,1]">W : [0,1]² → [0,1]</span>, a graphon, where <i>W</i>(<i>x</i>, <i>y</i>) is the probability that the edge <i>xy</i> is crimson. The chance that eight random points span a one-colored <i>K</i><sub>8</sub> is</p>
+      <p class="display"><span class="tex" data-display data-tex="M_8(W)=t(K_8,W)+t(K_8,1-W),\qquad C_{89e}=\inf_W M_8(W).">M<sub>8</sub>(W) = t(K<sub>8</sub>, W) + t(K<sub>8</sub>, 1 − W), &nbsp; C<sub>89e</sub> = inf M<sub>8</sub>(W).</span></p>
+      <p>Color every edge by a fair coin and this is <span class="tex" data-tex="2\cdot2^{-28}=2^{-27}">2 · 2<sup>−28</sup> = 2<sup>−27</sup></span>. Erdős conjectured that this is optimal, and <a href="#ref-thom">Thomason</a> disproved it in 1989. The strongest known constructions are Cayley graphons on <span class="tex" data-tex="\mathbb F_2^d">F<sub>2</sub><sup>d</sup></span>: label the vertices with strings of <i>d</i> bits, and let the weight of an edge depend only on the XOR of its two labels.</p>
+    </div>
+
+    <table class="ledger">
+      <caption>Upper bounds on <span class="tex" data-tex="C_{89e}\cdot2^{27}">C<sub>89e</sub> · 2<sup>27</sup></span>, rounded up at the twelfth decimal</caption>
+      <thead><tr><th scope="col">Construction</th><th scope="col">Vertices</th><th scope="col">Weights over</th><th scope="col">Bound</th><th scope="col">Change from [Bus2026]</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">[Bus2026]</th><td data-l="Vertices">8,192</td><td data-l="Weights over">1000</td><td data-l="Bound">0.630204388319</td><td data-l="Change">0</td></tr>
+        <tr><th scope="row">One weight refined on <span class="tex" data-tex="\mathbb F_2^{13}">F<sub>2</sub><sup>13</sup></span></th><td data-l="Vertices">8,192</td><td data-l="Weights over">2000</td><td data-l="Bound">0.630204387568</td><td data-l="Change">−7.500723 × 10<sup>−10</sup></td></tr>
+        <tr class="is-new"><th scope="row">Block-lift to <span class="tex" data-tex="\mathbb F_2^{14}">F<sub>2</sub><sup>14</sup></span></th><td data-l="Vertices">16,384</td><td data-l="Weights over">1000</td><td data-l="Bound">0.630203021839</td><td data-l="Change">−1.366480 × 10<sup>−6</sup></td></tr>
+      </tbody>
+    </table>
+
+    <div class="measure">
+      <p>The weave behind the title is that last row. Row <i>u</i>, column <i>v</i> is colored by the released weight of <i>u</i> ⊕ <i>v</i>, and it keeps rearranging because any linear relabeling of the vertices gives the same graphon. This page carries the full table. Rebuild the 57,231-byte file from it and compare the hash with the certificate.</p>
+      <p class="proofline"><button type="button" id="hash-go">Hash the table here</button> <output id="hash-out" for="hash-go">Expected SHA-256: 95134901…38adc22</output></p>
+    </div>
+  </div>
+
+  <div class="wrap descent" id="descent">
+    <div class="rule" aria-hidden="true">
+      <span class="rule-one"></span><span class="rule-one-label">1 px<span class="word"><br>refined</span></span>
+      <span class="rule-line"></span><span class="rule-line lit" id="rule-lit"></span>
+      <span class="rule-end"><span>1,821.8 px<span class="word"><br>lifted</span></span></span>
+    </div>
+    <div class="measure">
+      <h3>The antipodal block-lift</h3>
+      <p>Refining one weight inside <span class="tex" data-tex="\mathbb F_2^{13}">F<sub>2</sub><sup>13</sup></span> lowers the bound a little. Adding a fourteenth bit lowers it 1,821.8 times as much. The rule in the margin is drawn to that scale: the refinement is the one-pixel tick at the top, and the lift is the whole length. It changes only 135 of the 8,192 offsets.</p>
+    </div>
+
+    <div class="lesson" data-lesson="lift">
+      <div class="steps">
+        <div class="step" data-d0="0" data-d1="0">
+          <h4>One weight per offset</h4>
+          <p>In [Bus2026], seven offsets carry the weight <span class="tex" data-tex="p_0=0.737">p₀ = 0.737</span> and 128 carry <span class="tex" data-tex="p_1=0.943">p₁ = 0.943</span>. Split every vertex <i>v</i> into (<i>v</i>, 0) and (<i>v</i>, 1), and each weight becomes a 2 × 2 block. While the block is flat, nothing has changed.</p>
+          <button type="button" class="set">Set both tilts to zero</button>
+        </div>
+        <div class="step" data-d0="263" data-d1="0">
+          <h4>Tilt the first block</h4>
+          <p>Move <span class="tex" data-tex="\delta_0=0.263">δ₀ = 0.263</span> from the off-diagonal of <span class="tex" data-tex="A_0">A₀</span> onto its diagonal. Every row still averages 0.737. Averaged over the new bits, each term that is linear or quadratic in the tilt cancels.</p>
+          <button type="button" class="set">Tilt A₀ only</button>
+        </div>
+        <div class="step" data-d0="263" data-d1="-57">
+          <h4>Tilt the second, and a triangle survives</h4>
+          <p>Follow the cerulean weights, <span class="tex" data-tex="J-A_i=(1-p_i)J+B_i">J − A<sub>i</sub> = (1 − p<sub>i</sub>)J + B<sub>i</sub></span>. Walk around a triangle with one edge from <span class="tex" data-tex="B_0">B₀</span> and two from <span class="tex" data-tex="B_1">B₁</span>. Whichever layers its corners sit in, the three signs multiply to minus, so</p>
+          <p class="display"><span class="tex" data-display data-tex="\operatorname{Tr}(B_0B_1^2)=-8\,\delta_0\delta_1^2\;&lt;\;0">Tr(B₀B₁²) = −8 δ₀δ₁² &lt; 0</span></p>
+          <p>does not cancel. This is the negative channel <span class="tex" data-tex="T(p_0,p_1,p_1)=-6.830654\times10^{-4}">T(p₀, p₁, p₁) = −6.830654 × 10<sup>−4</sup></span> of the density.</p>
+          <button type="button" class="set">Snap to the full lift</button>
+        </div>
+        <div class="step" data-d0="263" data-d1="57">
+          <h4>Cerulean falls further than crimson rises</h4>
+          <p>In units of <span class="tex" data-tex="2^{-27}">2<sup>−27</sup></span>, the crimson density rises by <span class="tex" data-tex="4.904088\times10^{-6}">4.904088 × 10<sup>−6</sup></span>, the cerulean density falls by <span class="tex" data-tex="6.270568\times10^{-6}">6.270568 × 10<sup>−6</sup></span>, and the sum falls by <span class="tex" data-tex="1.366480\times10^{-6}">1.366480 × 10<sup>−6</sup></span>.</p>
+          <p>The sign of <span class="tex" data-tex="\delta_1">δ₁</span> does not matter. A linear function on <span class="tex" data-tex="\mathbb F_2^{13}">F<sub>2</sub><sup>13</sup></span> that is 0 on the seven offsets and 1 on the 128 relabels one orientation as the other, so both are the same graphon. The released table stores this one, with 1.000 on both diagonals.</p>
+          <button type="button" class="set">Show the stored orientation</button>
+        </div>
+      </div>
+      <figure class="board sticky" id="lift-board">
+        <canvas id="lift" class="cv-lift" role="img" aria-label="Two 2 by 2 weight blocks drawn as crimson and cerulean dots, a signed triangle, and a curve of the cubic term falling to the ceiling."></canvas>
+        <div class="controls">
+          <label for="d0"><span>Tilt δ₀ of A₀</span><output id="d0-out" for="d0">0.000</output><input id="d0" type="range" min="0" max="263" step="1" value="0"></label>
+          <label for="d1"><span>Tilt δ₁ of A₁</span><output id="d1-out" for="d1">0.000</output><input id="d1" type="range" min="-57" max="57" step="1" value="0"></label>
+        </div>
+        <dl class="facts">
+          <div><dt>Row means</dt><dd id="lift-means">0.737 and 0.943</dd></div>
+          <div><dt><span class="tex" data-tex="\operatorname{Tr}(B_0B_1^2)">Tr(B₀B₁²)</span></dt><dd id="lift-tr">0</dd></div>
+          <div><dt>Share of the universal ceiling</dt><dd id="lift-share">0.0%</dd></div>
+        </dl>
+        <figcaption>
+          <button type="button" id="lift-snap" class="solid">Snap to the full lift</button>
+          <span id="lift-note" aria-live="polite">Flat blocks: this is still [Bus2026].</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="measure">
+      <h3>No larger split does better</h3>
+      <p>One bit splits each vertex in two. Splitting into three, eight or seventeen parts gives larger blocks and more freedom, but the cubic term has the same ceiling for all of them.</p>
+      <div class="theorem">
+        <p><b>Universal <i>M</i>-part zero-row-sum cubic ceiling theorem.</b> Let <span class="tex" data-tex="M\ge2">M ≥ 2</span>, let <span class="tex" data-tex="A_0,A_1\in[0,1]^{M\times M}">A₀, A₁ ∈ [0,1]<sup>M×M</sup></span> be symmetric, and write <span class="tex" data-tex="J-A_i=(1-p_i)J+B_i">J − A<sub>i</sub> = (1 − p<sub>i</sub>)J + B<sub>i</sub></span> with <span class="tex" data-tex="B_i\mathbf 1=0">B<sub>i</sub>1 = 0</span>. Then</p>
+        <p class="display"><span class="tex" data-display data-tex="-\tfrac1{M^3}\operatorname{Tr}(B_0B_1^2)\;\le\;(1-p_0)(1-p_1)^2.">−Tr(B₀B₁²) / M³ ≤ (1 − p₀)(1 − p₁)².</span></p>
+        <p><i>Proof.</i> Expand <span class="tex" data-tex="\operatorname{Tr}\big((J-A_0)(J-A_1)^2\big)">Tr((J − A₀)(J − A₁)²)</span>. Zero row sums remove every mixed term, leaving <span class="tex" data-tex="M^3(1-p_0)(1-p_1)^2+\operatorname{Tr}(B_0B_1^2)">M³(1 − p₀)(1 − p₁)² + Tr(B₀B₁²)</span>. The entries of each <span class="tex" data-tex="J-A_i">J − A<sub>i</sub></span> are nonnegative, so the trace is too. ∎</p>
+      </div>
+      <p>For <span class="tex" data-tex="(p_0,p_1)=(0.737,0.943)">(p₀, p₁) = (0.737, 0.943)</span> the ceiling is <span class="nowrap"><span class="tex" data-tex="0.263\cdot0.057^2=8.54487\times10^{-4}">0.263 · 0.057² = 8.54487 × 10<sup>−4</sup></span>,</span> and two parts already reach it. Choose a size and compare two families of blocks.</p>
+    </div>
+
+    <figure class="board" id="ceiling-board">
+      <div class="controls ceiling-controls">
+        <fieldset class="sizes"><legend>Parts M</legend><div id="m-list"></div></fieldset>
+        <fieldset class="families"><legend>Block family</legend>
+          <label><input type="radio" name="family" value="best" checked><span>Diagonal</span></label>
+          <label><input type="radio" name="family" value="checker"><span>Checkerboard</span></label>
+        </fieldset>
+      </div>
+      <canvas id="ceiling" class="cv-ceiling" role="img" aria-label="Share of the universal ceiling reached for each number of parts from 2 to 17, beside the two weight blocks."></canvas>
+      <figcaption><span id="ceiling-note" aria-live="polite"></span></figcaption>
+    </figure>
+
+    <div class="measure">
+      <p>The theorem caps the cubic term. The rest of the budget was searched numerically. At [Bus2026] the exact 6 × 6 Hessian in the fractional weights is positive definite, with eigenvalues from <span class="tex" data-tex="7.067\times10^{-4}">7.067 × 10<sup>−4</sup></span> to 1.083, and the continuous optimum near the lift is predicted to gain only another <span class="tex" data-tex="1.056\times10^{-8}">1.056 × 10<sup>−8</sup></span>, or 0.77%. Two-part splits that unbalance the degrees, evaluated over all 36,554 orbits, make the bound worse by at least <span class="tex" data-tex="2.458\times10^{-6}">2.458 × 10<sup>−6</sup></span>.</p>
+
+      <h3>Eight primes, one integer</h3>
+      <p>Multiplied by <span class="tex" data-tex="16384^7\cdot1000^{28}\cdot2^{-27}">16384<sup>7</sup> · 1000<sup>28</sup> · 2<sup>−27</sup></span>, the change from [Bus2026] is an integer <i>N</i>. It was computed modulo eight 61-bit primes, 488 bits in all, and never as a decimal. Seven of them give 427 bits, more than the 379 that any graphon of this size could need, so they determine <i>N</i>. The eighth checks it. Below, Garner's algorithm rebuilds <i>N</i> from the released residues.</p>
+    </div>
+
+    <figure class="board" id="crt-board">
+      <canvas id="crt" class="cv-crt" role="img" aria-label="Eight 61-bit residues on one side, the eight mixed-radix digits rebuilt from them on the other. The last two digits are zero."></canvas>
+      <figcaption>
+        <button type="button" id="crt-go" class="solid">Run the reconstruction</button>
+        <span id="crt-note" aria-live="polite">Each row is one residue in binary, a lit cell for every 1.</span>
+      </figcaption>
+      <p class="bigint" id="crt-int" aria-label="The reconstructed integer"></p>
+    </figure>
+
+    <div class="measure">
+      <p>Three further checks accompany the reconstruction:</p>
+      <ul class="plain">
+        <li>An independent C99 program with no floating-point arithmetic and no Fourier transform recomputes five orbits at 16,384 vertices. All five agree exactly.</li>
+        <li>The verifier re-hashes the table, proves the eight primes prime, repeats the reconstruction and compares the fractions exactly.</li>
+        <li>A floating-point pass over all 36,554 orbits, which is not part of the proof, agrees to <span class="tex" data-tex="1.998\times10^{-15}">1.998 × 10<sup>−15</sup></span>.</li>
+      </ul>
+      <p>The final fraction has denominator <span class="tex" data-tex="2^{56}\cdot10^{71}">2<sup>56</sup> · 10<sup>71</sup></span>, half that of [Bus2026], although the graphon has twice the vertices.</p>
+    </div>
+  </div>
+</section>
+
+<section class="act" id="act-2" aria-labelledby="act-2-h">
+  <div class="wrap">
+    <h2 class="act-title" id="act-2-h">Act II: more ways to triangulate <i>n</i> points</h2>
+    <div class="measure">
+      <p>Join points in the plane with straight, non-crossing edges until no more fit. Every bounded face is a triangle, and the result is a triangulation. Some point sets have far more of them than others, and the constant asks how fast the maximum can grow:</p>
+      <p class="display"><span class="tex" data-display data-tex="C_{111}=\limsup_{n\to\infty}\Big(\max_{|P|=n}\operatorname{tr}(P)\Big)^{1/n}.">C<sub>111</sub> = limsup (max tr(P))<sup>1/n</sup>, over sets P of n points.</span></p>
+      <p>The classic good example is the double chain, two arcs bending toward each other. The gold edges cannot be crossed, so they belong to every triangulation. Everything else can be flipped: remove a diagonal, and if the four-sided hole is convex, put back the other one.</p>
+    </div>
+
+    <figure class="board" id="tri-board">
+      <canvas id="tri" class="cv-tri" tabindex="0" role="group" aria-label="A triangulated double chain. Arrow keys move between diagonals that can flip, Enter or Space flips the chosen one."></canvas>
+      <div class="controls tri-controls">
+        <label for="tri-n"><span>Points on each chain</span><output id="tri-n-out" for="tri-n">8</output><input id="tri-n" type="range" min="4" max="12" step="1" value="8"></label>
+        <p class="tools">
+          <button type="button" id="tri-walk" aria-pressed="false">Flip at random</button>
+          <button type="button" id="tri-reset">Start over</button>
+        </p>
+      </div>
+      <figcaption><span id="tri-note" aria-live="polite"></span></figcaption>
+    </figure>
+
+    <div class="measure">
+      <p>With <i>p</i> points on each chain the count is exact. Each arc closes off a convex polygon, the band between them is cut by a lattice path, and the three choices are independent:</p>
+      <p class="display"><span class="tex" data-display data-tex="\operatorname{tr}=\mathrm{Cat}_{p-2}^{\,2}\binom{2p-2}{p-1},\qquad \operatorname{tr}^{1/2p}\to 8.">tr = Cat(p − 2)² · C(2p − 2, p − 1), &nbsp; tr<sup>1/2p</sup> → 8.</span></p>
+      <h3>Fold the chain 44 times</h3>
+      <p>Smooth arcs stop at 8 per point. <a href="#ref-rw">Rutschmann and Wettstein</a> showed that folding the arcs does better, and that repeated folding produces a chain resembling the Koch curve.</p>
+    </div>
+
+    <div class="lesson" data-lesson="koch">
+      <div class="steps">
+        <div class="step" data-s="2">
+          <h4>Two copies, turned over</h4>
+          <p>A chain is a row of points, sorted left to right, whose consecutive edges lie in every triangulation. <span class="tex" data-tex="K_0">K₀</span> is one edge. To make <span class="tex" data-tex="K_s">K<sub>s</sub></span>, take two copies of <span class="tex" data-tex="K_{s-1}">K<sub>s−1</sub></span>, turn both over, and join them in a valley. Each step doubles the edges.</p>
+          <button type="button" class="set">Show K₂</button>
+        </div>
+        <div class="step" data-s="8">
+          <h4>Exact as far as K₈</h4>
+          <p>A Twin chain faces long rows of folded copies across a single edge, and its growth rate can be read off polynomials attached to <span class="tex" data-tex="K_s">K<sub>s</sub></span>. Up to 256 edges the verifier computes those polynomials in full, twice, by two different formulas.</p>
+          <button type="button" class="set">Show K₈</button>
+        </div>
+        <div class="step" data-s="21">
+          <h4>K₂₁, 2023</h4>
+          <p>Rutschmann and Wettstein carry the computation to 2,097,152 edges and obtain 9.083095.</p>
+          <button type="button" class="set">Show K₂₁</button>
+        </div>
+        <div class="step" data-s="32">
+          <h4>K₃₂, 2026</h4>
+          <p>[Tir2026-111a] uses 4,294,967,296 edges, with at most 3,500 blocks of coefficients at 23 bits each, and certifies 18,166,193 / 2,000,000 = 9.0830965.</p>
+          <button type="button" class="set">Show K₃₂</button>
+        </div>
+        <div class="step" data-s="44">
+          <h4>K₄₄</h4>
+          <p>The present bound uses 17,592,186,044,416 edges and at most 32,000 blocks at 32 bits, with binomial tails bounded to 46 bits. Every rounding is made in the direction that weakens the bound. The plot applies these settings at every depth, which is why it passes above both published values. Going on to <span class="tex" data-tex="K_{48}">K₄₈</span> returns the same eleven digits.</p>
+          <button type="button" class="set">Show K₄₄</button>
+        </div>
+      </div>
+      <figure class="board sticky" id="koch-board">
+        <canvas id="koch" class="cv-koch" role="img" aria-label="The Koch chain at the chosen depth, above a plot of how close each certified bound is to its limit."></canvas>
+        <div class="controls">
+          <label for="ks" class="wide"><span>Koch depth s</span><output id="ks-out" for="ks">2</output><input id="ks" type="range" min="0" max="44" step="1" value="2"></label>
+        </div>
+        <dl class="facts">
+          <div><dt>Edges <span class="tex" data-tex="m=2^s">m = 2<sup>s</sup></span></dt><dd id="koch-m">4</dd></div>
+          <div><dt>Certified base</dt><dd id="koch-lb">8.65678785582</dd></div>
+        </dl>
+        <figcaption><span id="koch-note" aria-live="polite"></span></figcaption>
+      </figure>
+    </div>
+
+    <div class="measure">
+      <p>The curve is drawn in Koch's classical proportions so that you can see the recursion. In the actual point set each fold is far flatter, which keeps the points sorted left to right. Among the alternatives compared in the same algebra (<i>k</i>-ary folds for <i>k</i> up to 6, mixed and Fibonacci schedules, and every base chain of 2 to 12 edges), binary folding is strictly dominant.</p>
+    </div>
+  </div>
+</section>
+
+<section class="act" id="audit" aria-labelledby="audit-h">
+  <div class="wrap">
+    <h2 class="act-title" id="audit-h">Ten planted errors</h2>
+    <div class="measure">
+      <p>A verifier must be able to reject. The [111a] script first parses its own source and stops if it finds a floating-point literal, a true division, an <code>assert</code> or the <code>math</code> module. After certifying the bound, it plants ten errors and requires that each one is caught.</p>
+      <p>Here those ten errors are rebuilt with JavaScript's exact integers and checked in the page. The message shown is whatever the check returns.</p>
+    </div>
+    <figure class="board" id="audit-board">
+      <canvas id="gates" class="cv-gates" role="img" aria-label="Six verification stages in a row. The chosen certificate travels through them until one rejects it."></canvas>
+      <div class="audit-grid">
+        <div class="audit-list" id="nc-list" role="group" aria-label="Certificates to test"></div>
+        <div class="audit-out">
+          <p class="verdict" id="nc-verdict" aria-live="polite"></p>
+          <pre id="nc-log" tabindex="0" aria-label="Check output"></pre>
+          <form id="own" class="own" autocomplete="off">
+            <label for="own-in">Your own lower bound for C<sub>111</sub></label>
+            <input id="own-in" inputmode="decimal" value="9.08309655350" maxlength="24" spellcheck="false">
+            <button type="submit">Test it on K₄₄</button>
+          </form>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap" id="reproduce" aria-labelledby="repro-h">
+  <h2 id="repro-h">Verification</h2>
+  <div class="repro">
+    <div class="measure">
+      <p>Both verifiers use only the Python 3 standard library.</p>
+      <pre class="cmd"><code>git clone https://github.com/TheLarkInn/tao-ramsey-k8-and-triangulations-records
+cd tao-ramsey-k8-and-triangulations-records
+python3 89e/verify_k8_ramsey_f2_14.py
+python3 111a/verify_planar_triangulations_twink44.py</code></pre>
+      <p>The SHA-256 manifest of the released files carries an RFC 3161 timestamp from FreeTSA, serial <code>0x0B2DD85D</code>, dated December 27, 2026.</p>
+    </div>
+    <table class="files">
+      <caption>Verifiers</caption>
+      <tbody>
+        <tr><th scope="row"><a href="https://github.com/TheLarkInn/tao-ramsey-k8-and-triangulations-records/blob/main/89e/verify_k8_ramsey_f2_14.py">89e/verify_k8_ramsey_f2_14.py</a></th><td>Table hash, primality, 488-bit reconstruction and exact comparison of fractions</td></tr>
+        <tr><th scope="row"><a href="https://github.com/TheLarkInn/tao-ramsey-k8-and-triangulations-records/blob/main/111a/verify_planar_triangulations_twink44.py">111a/verify_planar_triangulations_twink44.py</a></th><td>Six stages, from the audit of its own syntax tree to the ten planted errors</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="refs-h">References</h2>
+  <ul class="refs">
+    <li id="ref-tao"><b>[Tao]</b> T. Tao et al., <i>Optimization problems</i>, constants 89e and 111a, 2025–2026. <a href="https://github.com/teorth/optimizationproblems">github.com/teorth/optimizationproblems</a></li>
+    <li id="ref-bus"><b>[Bus2026]</b> Weighted Cayley graphon on <span class="tex" data-tex="\mathbb F_2^{13}">F<sub>2</sub><sup>13</sup></span> for the <i>K</i><sub>8</sub> Ramsey multiplicity, 2026. Catalogue entry 89e.</li>
+    <li id="ref-rw"><b>[RW2023]</b> D. Rutschmann and M. Wettstein, <i>Chains, Koch chains, and point sets with many triangulations</i>, Journal of the ACM 70(3), 2023. <a href="https://arxiv.org/abs/2203.07584">arXiv:2203.07584</a></li>
+    <li id="ref-tir"><b>[Tir2026-111a]</b> Twin-<i>K</i><sub>32</sub> lower bound for planar triangulations, December 25, 2026. Catalogue entry 111a.</li>
+    <li id="ref-thom"><b>[Thomason]</b> A. Thomason, <i>A disproof of a conjecture of Erdős in Ramsey theory</i>, J. London Math. Soc. 39(2), 1989, 246–255.</li>
+  </ul>
+
+  <h2 id="cite-h">Cite</h2>
+  <pre class="cmd cite"><code>@misc{larkin2026extremal,
+  author       = {Sean Larkin},
+  title        = {Zero-Float Certified Bounds for Constants [89e] and [111a]:
+                  $K_8$ Ramsey Multiplicity and Maximum Planar Triangulations},
+  year         = {2026},
+  month        = dec,
+  howpublished = {GitHub repository},
+  url          = {https://github.com/TheLarkInn/tao-ramsey-k8-and-triangulations-records}
+}</code></pre>
+</section>
+</main>
+
+<footer class="close">
+  <canvas id="field-close" class="close-field" aria-hidden="true"></canvas>
+  <div class="close-text">
+    <p id="weave-read">A corner of the 16,384-vertex graphon. Point at a cell to read its weight.</p>
+    <p class="close-links"><a href="./paper.pdf">Paper (PDF)</a> <a href="https://github.com/TheLarkInn/tao-ramsey-k8-and-triangulations-records">Repository</a> <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></p>
+  </div>
+</footer>
+</body>
+</html>

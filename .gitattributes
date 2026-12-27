@@ -1,0 +1,6 @@
+* text=auto eol=lf
+timestamps/* -text
+*.s6 -text
+*.g6 -text
+*.tsq -text
+*.tsr -text
